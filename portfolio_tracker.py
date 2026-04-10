@@ -53,6 +53,15 @@ total_return = ((total_value - total_cost) / total_cost) * 100
 print(f"\nTotal Portfolio | Cost: ${total_cost:>9,.2f} | "
       f"Value: ${total_value:>9,.2f} | Return: {total_return:>+.2f}%")
 
+# ── Sharpe Ratio ──────────────────────────────────────────────────────────────
+import numpy as np
+
+daily_returns = portfolio_value.pct_change().dropna()
+risk_free_rate = 0.045  # approximate current T-bill rate
+excess_returns = daily_returns - (risk_free_rate / 252)
+sharpe_ratio = (excess_returns.mean() / excess_returns.std()) * np.sqrt(252)
+print(f"Sharpe Ratio:   {sharpe_ratio:.2f}")
+
 # ── Plot ──────────────────────────────────────────────────────────────────────
 fig, ax = plt.subplots(figsize=(12, 6))
 
